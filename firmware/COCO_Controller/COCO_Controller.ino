@@ -106,11 +106,11 @@ int consumeEncoder(){
 }
 
 enum CocoPage:uint8_t{PAGE_MAIN,PAGE_MENU,PAGE_DEBUG};
-enum CocoItem:uint8_t{ITEM_OWNER,ITEM_POWER,ITEM_MODE,ITEM_IK,ITEM_PROFILE,ITEM_ARM_SPEED,ITEM_AGV_SPEED,ITEM_TURN,ITEM_FEEL,ITEM_HOME,ITEM_PICK,ITEM_UNPICK,ITEM_ARUCO,ITEM_ESTOP,ITEM_DEBUG,ITEM_RESET,ITEM_COUNT};
+enum CocoItem:uint8_t{ITEM_OWNER,ITEM_POWER,ITEM_MODE,ITEM_IK,ITEM_PROFILE,ITEM_ARM_SPEED,ITEM_AGV_SPEED,ITEM_TURN,ITEM_FEEL,ITEM_HOME,ITEM_LOW_ARM,ITEM_PICK,ITEM_UNPICK,ITEM_ARUCO,ITEM_ESTOP,ITEM_DEBUG,ITEM_RESET,ITEM_COUNT};
 CocoPage page=PAGE_MAIN;
 int selected=0,debugTab=0,controlMode=1,armSpeedSetting=1,agvSpeedSetting=0,turnStepIndex=1,armFeel=0,selectedArmJoint=0;
 int armIkMethod=0;
-const char* ACTION_NAMES[]={"HOME","PICK","UNPICK","ARUCO"};
+const char* ACTION_NAMES[]={"HOME","Brazo bajo","PICK","UNPICK","ARUCO"};
 int selectedAction=-1;
 uint32_t actionId=0,jointSelection=0;
 long jointTicks=0;

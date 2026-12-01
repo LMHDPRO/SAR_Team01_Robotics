@@ -2,25 +2,14 @@
 
 GRIPPER_HOLD_DEG = 15
 ALIGNMENT_BASE_DEG = 117
-PICKUP_BASE_DEG = 115
+GRIPPER_OPEN_DEG = 75
+GRASP_ANGLES = (117, 71, 159, 178)
+# Wrist rotation stays at 90 degrees. These waypoints preserve the taught
+# shoulder - elbow + wrist pitch while approaching at grasp height.
+SIDE_APPROACH = (109, 73, 163, 180)
+SIDE_ENTRY = (117, 73, 163, 180)
+SAFE_RESCUE_ANGLES = (115, 110.5, 121.2, 99.7)
 RELEASE_APPROACH_ANGLES = (120, 111.1, 160.6, 125.1)
-RELEASE_PICK_ANGLES = (120, 14.3, 95.8, 162.9)
-RELEASE_DEPART_ANGLES = (120, 55.2, 81.5, 123.6)
-PICKUP_PICK_ANGLES = (PICKUP_BASE_DEG, *RELEASE_PICK_ANGLES[1:])
-PICKUP_DEPART_ANGLES = (PICKUP_BASE_DEG, *RELEASE_DEPART_ANGLES[1:])
-SAFE_RESCUE_ANGLES = (PICKUP_BASE_DEG, 110.5, 121.2, 99.7)
-# Servo waypoints for the folded descent and low insertion. The last two
-# insertion poses level the tool at the taught grasp height before seating it.
-PICKUP_ENTRY = (
-    ('Orientar base', (PICKUP_BASE_DEG, 149.4, 180, 6.8), 75),
-    ('Bajar con pinza recogida', (PICKUP_BASE_DEG, 110, 180, 7), 75),
-    ('Bajar a altura de recogida', (PICKUP_BASE_DEG, 98, 180, 61), 75),
-    ('Extender pinza', (PICKUP_BASE_DEG, 95, 180, 83), 75),
-    ('Extender a baja altura', (PICKUP_BASE_DEG, 86, 180, 114), 75),
-    ('Orientar muñeca', (PICKUP_BASE_DEG, 74, 180, 144), 75),
-    ('Nivelar pinza', (PICKUP_BASE_DEG, 43, 151, 177), 75),
-    ('Entrar bajo la pieza', (PICKUP_BASE_DEG, 34, 124, 158), 75),
-)
 PICKUP_SETTLE_SECONDS = {'PICK': 1, 'Cerrar pinza': 2, 'Abrir pinza': 2}
 
 
@@ -32,18 +21,21 @@ def pickup_servo_target(joints, gripper):
 class PickupSequence:
     def __init__(self, now, release=False):
         self.release = release
-        self.steps = [
-            *PICKUP_ENTRY,
-            ('PICK', PICKUP_PICK_ANGLES, 75),
-            ('Cerrar pinza', PICKUP_PICK_ANGLES, GRIPPER_HOLD_DEG),
-            ('DEPART', PICKUP_DEPART_ANGLES, GRIPPER_HOLD_DEG),
-            ('SAFE_Rescue', SAFE_RESCUE_ANGLES, GRIPPER_HOLD_DEG),
-        ] if not release else [
-            ('DEPART', RELEASE_DEPART_ANGLES, GRIPPER_HOLD_DEG),
-            ('PICK', RELEASE_PICK_ANGLES, GRIPPER_HOLD_DEG),
-            ('Abrir pinza', RELEASE_PICK_ANGLES, 75),
-            ('Approach', RELEASE_APPROACH_ANGLES, 75),
-        ]
+        approach_grip = GRIPPER_HOLD_DEG if release else GRIPPER_OPEN_DEG
+        depart_grip = GRIPPER_OPEN_DEG if release else GRIPPER_HOLD_DEG
+        self.steps = []
+        if not release:
+            self.steps.append(('Orientar base', (109, 149.4, 180, 6.8), approach_grip))
+        self.steps.extend([
+            ('Entrada al costado', SIDE_APPROACH, approach_grip),
+            ('Entrada lateral', SIDE_ENTRY, approach_grip),
+            ('PICK', GRASP_ANGLES, approach_grip),
+            ('Abrir pinza' if release else 'Cerrar pinza', GRASP_ANGLES, depart_grip),
+            ('Retirar pinza', SIDE_ENTRY, depart_grip),
+            ('DEPART', SIDE_APPROACH, depart_grip),
+            ('Approach', RELEASE_APPROACH_ANGLES, depart_grip) if release else
+            ('SAFE_Rescue', SAFE_RESCUE_ANGLES, depart_grip),
+        ])
         self.index = -1
         self.started = now
         self.seen_busy = False

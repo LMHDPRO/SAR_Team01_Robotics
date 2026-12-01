@@ -1,0 +1,260 @@
+{"time": "2026-11-30T12:55:37.609-06:00", "message": "Registro · xbox_coco_20261130_125537_602470.jsonl"}
+{"time": "2026-11-30T12:55:37.618-06:00", "message": "Mando conectado · Xbox Series X Controller"}
+{"time": "2026-11-30T12:55:37.667-06:00", "message": "SAR conectado"}
+{"time": "2026-11-30T12:55:37.667-06:00", "message": "Control confirmado · Xbox"}
+{"time": "2026-11-30T12:55:37.668-06:00", "message": "Relays confirmados · ON"}
+{"time": "2026-11-30T12:55:39.093-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:55:39.093-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:55:46.119-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:55:46.119-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:55:46.377-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:46.495-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:46.622-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:46.751-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:46.868-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:46.991-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:47.118-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:47.243-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:47.368-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:47.493-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:47.625-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:47.752-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:47.869-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:47.993-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:48.119-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:48.249-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:48.376-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:48.494-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:48.621-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:48.750-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:48.875-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:48.993-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:49.117-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:49.244-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:49.373-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:49.496-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:49.622-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:49.746-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:49.876-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:49.994-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:50.124-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:50.251-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:50.369-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:50.498-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:50.623-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:50.749-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:55:54.889-06:00", "message": "Botón · VIEW"}
+{"time": "2026-11-30T12:55:54.890-06:00", "message": "Suelta RB, centra sticks y pulsa un solo botón"}
+{"time": "2026-11-30T12:56:00.236-06:00", "message": "Botón · VIEW"}
+{"time": "2026-11-30T12:56:00.236-06:00", "message": "Suelta RB, centra sticks y pulsa un solo botón"}
+{"time": "2026-11-30T12:56:01.293-06:00", "message": "Botón · VIEW"}
+{"time": "2026-11-30T12:56:01.293-06:00", "message": "Modo · JOINTS"}
+{"time": "2026-11-30T12:56:01.856-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:56:01.856-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:56:03.362-06:00", "message": "Articulación · Hombro"}
+{"time": "2026-11-30T12:56:05.496-06:00", "message": "Articulación · Codo"}
+{"time": "2026-11-30T12:56:06.048-06:00", "message": "Articulación · Muñeca R"}
+{"time": "2026-11-30T12:56:06.368-06:00", "message": "Articulación · Muñeca E"}
+{"time": "2026-11-30T12:56:07.812-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:07.938-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:08.056-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:08.182-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:08.309-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:08.437-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:08.561-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:08.679-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:08.810-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:08.938-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:09.055-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:09.183-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:09.309-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:09.436-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:09.555-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:09.684-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:09.811-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:09.938-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:10.064-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:10.181-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:10.308-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:10.435-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:10.559-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:10.682-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:10.809-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:10.935-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:11.062-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:11.181-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:11.309-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:11.435-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:11.555-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:11.683-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:11.808-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:11.936-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:12.062-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:12.179-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:12.308-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:12.433-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:12.561-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:12.685-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:12.810-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:12.938-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:13.058-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:13.187-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:13.311-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:13.438-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:13.559-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:13.683-06:00", "message": "Muñeca E · +1°"}
+{"time": "2026-11-30T12:56:16.655-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:56:16.655-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:56:19.556-06:00", "message": "Articulación · Pinza"}
+{"time": "2026-11-30T12:56:20.503-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:20.622-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:20.747-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:20.877-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:20.994-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:21.124-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:21.248-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:21.376-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:21.492-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:21.619-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:21.743-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:21.870-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:21.999-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:22.116-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:22.244-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:22.373-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:22.496-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:22.625-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:22.745-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:22.872-06:00", "message": "Pinza · +1°"}
+{"time": "2026-11-30T12:56:23.565-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:23.683-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:23.811-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:23.937-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:24.054-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:24.182-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:24.309-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:24.439-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:24.557-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:24.683-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:24.811-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:24.930-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:25.054-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:25.182-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:25.306-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:25.434-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:25.562-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:25.681-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:25.808-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:25.932-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:26.060-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:26.186-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:26.313-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:26.430-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:26.560-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:26.689-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:26.806-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:26.936-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:27.061-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:27.185-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:27.304-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:27.431-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:27.558-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:27.687-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:27.805-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:27.935-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:28.060-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:28.189-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:28.304-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:28.433-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:28.561-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:28.686-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:28.814-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:28.930-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:29.058-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:29.185-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:29.303-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:29.430-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:29.558-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:29.687-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:29.804-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:29.931-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:30.057-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:30.184-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:30.312-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:30.428-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:30.554-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:31.180-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:31.305-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:31.432-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:31.559-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:31.684-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:56:35.043-06:00", "message": "Botón · A"}
+{"time": "2026-11-30T12:56:35.043-06:00", "message": "Suelta RB, centra sticks y pulsa un solo botón"}
+{"time": "2026-11-30T12:56:35.773-06:00", "message": "Botón · RS"}
+{"time": "2026-11-30T12:56:35.773-06:00", "message": "Suelta RB, centra sticks y pulsa un solo botón"}
+{"time": "2026-11-30T12:56:40.495-06:00", "message": "Botón · VIEW"}
+{"time": "2026-11-30T12:56:40.495-06:00", "message": "Suelta RB, centra sticks y pulsa un solo botón"}
+{"time": "2026-11-30T12:56:41.334-06:00", "message": "Botón · VIEW"}
+{"time": "2026-11-30T12:56:41.334-06:00", "message": "Modo · TCP"}
+{"time": "2026-11-30T12:56:41.807-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:56:41.807-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:56:42.525-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:56:42.655-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:56:42.781-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:56:42.907-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:56:43.026-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:56:43.156-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:56:43.272-06:00", "message": "Z · paso COCO -10 mm"}
+{"time": "2026-11-30T12:56:43.528-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:43.657-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:43.776-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:43.906-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:44.032-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:44.147-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:44.277-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:44.407-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:44.523-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:44.649-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:45.497-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:45.625-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:46.128-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:46.246-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:46.374-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:46.501-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:46.619-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:46.750-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:46.874-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:48.075-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:56:48.075-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:56:48.860-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:48.977-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:49.104-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:49.233-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:49.358-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:49.484-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:49.600-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:49.735-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:56:49.851-06:00", "message": "Z · paso COCO +10 mm"}
+{"time": "2026-11-30T12:58:35.332-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:58:35.332-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:59:20.609-06:00", "message": "Botón · VIEW"}
+{"time": "2026-11-30T12:59:20.609-06:00", "message": "Modo · JOINTS"}
+{"time": "2026-11-30T12:59:21.815-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:59:21.815-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:59:22.761-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:59:22.887-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:59:23.014-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:59:23.137-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:59:23.264-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:59:23.391-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:59:23.509-06:00", "message": "Pinza · -1°"}
+{"time": "2026-11-30T12:59:24.980-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:59:24.980-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:59:40.754-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:59:40.754-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:59:43.033-06:00", "message": "Botón · RB"}
+{"time": "2026-11-30T12:59:43.034-06:00", "message": "RB · movimiento habilitado"}
+{"time": "2026-11-30T12:59:43.482-06:00", "message": "Botón · MENU"}
+{"time": "2026-11-30T12:59:43.483-06:00", "message": "Suelta RB, centra sticks y pulsa un solo botón"}
+{"time": "2026-11-30T13:00:17.993-06:00", "message": "Relays confirmados · OFF"}
+{"time": "2026-11-30T13:00:20.060-06:00", "message": "Relays confirmados · ON"}

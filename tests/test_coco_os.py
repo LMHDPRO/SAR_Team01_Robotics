@@ -5,6 +5,7 @@ from concurrent.futures import Future
 import numpy as np
 
 from app import Engine
+from Xbox_COCO_Adapter import Controls, Input, stick
 
 
 class RecordedRobot:
@@ -49,6 +50,32 @@ class CocoOsTests(unittest.TestCase):
         self.send(deadman=0, motion_enabled=0, **values)
         self.send(deadman=1, motion_enabled=1)
 
+    def test_xbox_reverse_with_lateral_offset_reaches_both_wheels(self):
+        engine = self.engine
+        engine.source = 'COCO'
+        xbox = Controls(True, lambda message: None)
+        xbox.attach(Input(), 'Xbox')
+        xbox.link(True)
+        xbox.receive('CTRL:1', self.now)
+        xbox.receive('STATE:0,0,0,0,0,0,0,1,1,0', self.now)
+        xbox.receive('COCO11:0,0,0', self.now)
+
+        def move(values):
+            self.now += .02
+            xbox.update(values, self.now)
+            engine.process_pad(xbox.packet(self.now), self.now)
+            xbox.sent(self.now)
+
+        rb = frozenset({'RB'})
+        move(Input())
+        move(Input(rb))
+        for raw_y, expected in [(-30000, 85), (30000, -85)]:
+            move(Input(rb, (0, 0, -stick(raw_y), -stick(12000))))
+            wheels = engine.live_heading.output(engine.odom, self.now, engine.live[0])
+            self.assertEqual(engine.g.motor_output(*wheels), (expected, expected))
+        move(Input())
+        self.assertIsNone(engine.live)
+
     def test_joint_encoder_moves_one_degree_without_joystick_drift(self):
         e=self.engine
         e.source='COCO'
@@ -69,6 +96,21 @@ class CocoOsTests(unittest.TestCase):
         self.assertTrue(self.engine.estop_latched)
         self.assertIn('ESTOP\n',self.robot.messages)
         self.assertIn('ESTOP:1\n',self.engine.coco_state_frame(self.now))
+
+    def test_brazo_bajo_sends_taught_pose_once_until_deadman_release(self):
+        e = self.engine
+        e.source = 'COCO'
+        self.send(action='Brazo bajo', action_id=1)
+        self.assertFalse(any(m.startswith('ARM:') for m in self.robot.messages))
+        self.send(deadman=1, motion_enabled=1)
+        self.send()
+        self.assertEqual([m for m in self.robot.messages if m.startswith('ARM:')],
+                         ['ARM:108,70,180,90,180,75,3000\n'])
+        self.assertEqual(e.arm_target_angles[0], 108.5)
+        self.assertEqual(e.coco_action_status, 'RUN')
+        self.send(deadman=0, motion_enabled=0)
+        self.assertIsNone(e.coco_pending_pose)
+        self.assertEqual(e.coco_action_status, 'STOP')
 
     def test_menu_pick_runs_once_and_deadman_release_cancels(self):
         e=self.engine

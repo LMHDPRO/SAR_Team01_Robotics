@@ -18,7 +18,7 @@ A Python/PySide6 desktop controller for a differential-drive AGV, a servo-driven
 
 In **Brazo · V7 → Control → Perfil articular**, **Lineal** is the startup default. Select **Quíntico** to preview a rest-to-rest joint move with the FK sliders or **Home**. The selected profile also applies to physical Home, manual pose commands, and arm poses in routines, including pickup and placement. Live PC slider commands use linear interpolation.
 
-In **JOINTS**, move the arm joystick up or down to select a channel and return it to center before selecting again. Hold the deadman and turn the encoder for one degree per click. In the menu, use the AGV joystick to highlight **HOME**, **PICK**, **UNPICK**, or **ARUCO**, then press the encoder to accept. Center the sticks and hold the deadman to run the selected action. Releasing it cancels motion. **E-STOP** takes effect on encoder press and displays the latch state from Python. Reset it from the PC.
+In **JOINTS**, move the arm joystick up or down to select a channel and return it to center before selecting again. Hold the deadman and turn the encoder for one degree per click. In the menu, use the AGV joystick to highlight **HOME**, **Brazo bajo**, **PICK**, **UNPICK**, or **ARUCO**, then press the encoder to accept. Center the sticks and hold the deadman to run the selected action. Releasing it cancels motion. **Brazo bajo** runs the three-second servo pose [108.5, 70, 180, 180] with wrist rotation at 90 degrees and the gripper at 75 degrees. **E-STOP** takes effect on encoder press and displays the latch state from Python. Reset it from the PC.
 
 On COCO, release the deadman and hold **B** to open the menu. Turn the encoder on **IK** to select **CCD**, **Newton-Raphson**, or **Levenberg-Marquardt** for Cartesian moves in **DUAL** and **TCP**. On **PROFILE**, turn the encoder clockwise for **QUINTIC** or counterclockwise for **LINEAR**. The profile applies to arm moves from COCO, including **JOINTS**. COCO starts with CCD and LINEAR. These menu options use the updated desktop app, and physical quintic moves require SAR_AGV firmware with `ARMQ` support.
 
@@ -68,6 +68,12 @@ python -m venv .venv
 ```
 
 For firmware uploads, set the Wi-Fi credentials locally and select the matching board and camera pin map. For COCO, select **Arduino Nano ESP32** with **Pin Numbering → By GPIO number (legacy)**.
+
+### Respaldo con mando Xbox
+
+Instala el complemento con `.\.venv\Scripts\python.exe -m pip install pygame==2.6.1`. Conecta el mando por USB o Bluetooth y pulsa **Dar Control XBOX** en SAR. La ventana del adaptador muestra el nombre del mando, botones, sticks y gatillos. Puedes comprobar las entradas con el AGV desconectado.
+
+Con el AGV conectado y el control Xbox confirmado, centra los sticks y suelta los gatillos y RB. Pulsa **A** si los relés están apagados. En modo **TCP**, mantén **RB** y mueve el stick izquierdo hacia abajo para reversa, hacia arriba para avance o hacia un lado para girar. Suelta **RB** para detener el movimiento. **LB** solicita el paro de emergencia. **Recuperar Control PC** y **Dar Control COCO** permiten cambiar de mando desde SAR.
 
 | Device | Connection from the PC |
 | --- | --- |

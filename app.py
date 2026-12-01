@@ -1,4 +1,5 @@
 import csv, json, math, socket, threading, time, queue
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from collections import deque
@@ -85,7 +86,7 @@ class Engine(threading.Thread):
         self.coco_wrist_delta=0.0;self.coco_grip_delta=0.0;self.coco_z_delta=0.0;self.coco_ik_budget=0.0
         self.sequence_owner='PC'
         self.joint_ticks_previous=0
-        self.coco_home_started=None
+        self.coco_pending_pose=None
         self.coco_action_id=None
         self.coco_action_status='IDLE'
         self.pick_after_alignment=False
@@ -101,6 +102,8 @@ class Engine(threading.Thread):
         self.routine_retry_at=None;self.routine_retry_deadline=None
         self.estop_latched=False;self.reset_pending=False;self.epoch=0;self.urgent_commands=queue.Queue()
         self.pool=ThreadPoolExecutor(max_workers=2);self.pending_links={};self.link_generation={'robot':0,'pad':0}
+        self.xbox_port=None
+        self.previous_pad_host=None
         self.runtime=dict(RUNTIME_DEFAULTS)
         try:self.runtime.update(json.loads(Path(__file__).with_name('runtime.json').read_text()))
         except (OSError,ValueError):pass
@@ -117,19 +120,20 @@ class Engine(threading.Thread):
     def save_runtime(self):
         path=Path(__file__).with_name('runtime.json');temp=path.with_suffix('.tmp')
         temp.write_text(json.dumps(self.runtime,indent=2));temp.replace(path)
-    def request_link(self,which,ip=None):
+    def request_link(self,which,ip=None,*,persist=True):
         if ip is not None:
             self.link_generation[which]+=1
             self.halt()
             old=getattr(self,which)
             if old:old.close()
             setattr(self,which,None);setattr(self,which+'_host',ip)
-            self.runtime[which+'_ip']=ip;self.save_runtime()
+            if persist:
+                self.runtime[which+'_ip']=ip;self.save_runtime()
             if which=='robot':self.telemetry={};self.last_robot=0;self.distance_reference=None
             else:self.pad_data={};self.last_pad=0
         if which in self.pending_links:return
         host=getattr(self,which+'_host')
-        if host:self.pending_links[which]=(self.link_generation[which],self.pool.submit(Link,host,4211 if which=='robot' else 4210))
+        if host:self.pending_links[which]=(self.link_generation[which],self.pool.submit(Link,host,4211 if which=='robot' else (self.xbox_port or 4210)))
     def poll_links(self):
         for which,(generation,future) in list(self.pending_links.items()):
             if not future.done():continue
@@ -166,7 +170,7 @@ class Engine(threading.Thread):
         if self.coco_turn is not None and self.coco_turn_state=='RUN':self.coco_turn_state='CANCEL'
         self.coco_turn_ready=False
         if self.sequence_owner=='COCO' and self.coco_action_status=='RUN':self.coco_action_status='STOP'
-        self.coco_home_started=None
+        self.coco_pending_pose=None
         self.sequence_owner='PC'
         self.pick_after_alignment=False
         self.pick_wait_at=None
@@ -229,6 +233,7 @@ class Engine(threading.Thread):
         self.arm_model.last_ik_theta=self.arm_model.convert_angles(target)
         self.arm_busy=True;self.arm_error=''
         if owner=='PC':self.emit('Pose arm transmitida al AGV por la conexión existente')
+        return channels
     def send_coco_arm_pose(self,p,now,angles,gripper,rotation=None):
         quintic=p.get('arm_quintic')==1
         # Let each quintic segment finish before sending the next joystick target.
@@ -546,6 +551,15 @@ class Engine(threading.Thread):
         self.test_result=f'Reintentando paso {self.routine_step}/{self.routine_total}: ArUco 12'
         self.emit(self.test_result)
     def handle(self,k,v):
+        if k=='select_pad':
+            port,owner,physical_host=v
+            host='127.0.0.1' if port else (physical_host or self.previous_pad_host or '')
+            if port and not self.xbox_port:self.previous_pad_host=self.pad_host
+            switch_link=(port!=self.xbox_port or (physical_host and host!=self.pad_host))
+            self.xbox_port=port
+            self.set_control_owner(owner)
+            if switch_link:self.request_link('pad',host,persist=bool(physical_host))
+            return
         if k=='heartbeat':self.last_ui=time.monotonic();return
         if k=='aruco_sample':self.aruco_sample=v;return
         if k=='routine_retry':
@@ -966,7 +980,7 @@ class Engine(threading.Thread):
             return
 
         action=p.get('action')
-        if action in ('HOME','PICK','UNPICK','ARUCO'):
+        if action in ('HOME','Brazo bajo','PICK','UNPICK','ARUCO'):
             key=(p.get('boot_id'),p.get('action_id'))
             if key==self.coco_action_id:return
             if self.sequence_owner=='COCO' or type(key[0]) is not int or type(key[1]) is not int:
@@ -981,10 +995,14 @@ class Engine(threading.Thread):
                 self.coco_action_status='RUN'
                 if action=='ARUCO':
                     self.signals.coco_reference_requested.emit(key)
-                elif action=='HOME':
-                    self.send_arm_pose(self.arm_model.startup_angles,self.arm_model.home_gripper,
-                                       2000,'COCO',self.arm_model.home_wrist_rotation)
-                    self.coco_home_started=now
+                elif action in ('HOME','Brazo bajo'):
+                    if action=='Brazo bajo':
+                        joints,grip,rotation,duration=(108.5,70,180,180),75,90,3000
+                    else:
+                        joints,grip=self.arm_model.startup_angles,self.arm_model.home_gripper
+                        rotation,duration=self.arm_model.home_wrist_rotation,2000
+                    channels=self.send_arm_pose(joints,grip,duration,'COCO',rotation)
+                    self.coco_pending_pose=(action,channels,now+duration/1000)
                 else:self.start_pickup(release=action=='UNPICK',owner='COCO')
             except ValueError as exc:
                 self.halt();self.coco_action_status='CHECK PC';self.emit(str(exc))
@@ -1041,7 +1059,7 @@ class Engine(threading.Thread):
                 for _ in range(30):
                     try:k,v,epoch=self.commands.get_nowait()
                     except queue.Empty:break
-                    if epoch!=self.epoch:continue
+                    if epoch!=self.epoch and k!='select_pad':continue
                     try:self.handle(k,v)
                     except Exception as e:
                         self.halt();self.test_result='Stopped: '+str(e);self.emit(self.test_result)
@@ -1069,13 +1087,12 @@ class Engine(threading.Thread):
                                 self.arm_rotation=float(arm_channels[3])
                                 self.arm_gripper=float(arm_channels[5])
                                 self.arm_busy=bool(t.get('arm_busy',0))
-                                if self.coco_home_started is not None:
-                                    elapsed=self.last_robot-self.coco_home_started
-                                    target=pickup_servo_target(self.arm_model.startup_angles,self.arm_model.home_gripper)
-                                    if elapsed>=2 and not self.arm_busy and all(abs(a-b)<=1 for a,b in zip(arm_channels,target)):
-                                        self.coco_home_started=None;self.coco_action_status='DONE'
-                                    elif elapsed>5:
-                                        self.halt();self.emit('HOME sin confirmar en telemetría')
+                                if self.coco_pending_pose is not None:
+                                    action,target,finish_at=self.coco_pending_pose
+                                    if self.last_robot>=finish_at and not self.arm_busy and all(abs(a-b)<=1 for a,b in zip(arm_channels,target)):
+                                        self.coco_pending_pose=None;self.coco_action_status='DONE'
+                                    elif self.last_robot>finish_at+3:
+                                        self.halt();self.emit(f'{action} sin confirmar en telemetría')
                                 self.update_arm_approach(arm_channels,self.arm_busy,time.monotonic())
                                 self.update_collection_sequence(arm_channels,self.arm_busy,time.monotonic())
                                 if not self.arm_busy:
@@ -1305,18 +1322,25 @@ class Window(QtWidgets.QMainWindow):
         self.ip=QtWidgets.QLineEdit(self.engine.runtime['robot_ip']);self.padip=QtWidgets.QLineEdit(self.engine.runtime['pad_ip'])
         for label,field in [('AGV',self.ip),('COCO',self.padip)]:top.addWidget(QtWidgets.QLabel(label));top.addWidget(field)
         self.button(top,'Connect AGV',lambda:self.engine.post('connect_robot',self.ip.text().strip()))
-        self.button(top,'Connect COCO',lambda:self.engine.post('connect_pad',self.padip.text().strip()))
-        self.source=QtWidgets.QComboBox();self.source.addItems(['PC','COCO']);top.addWidget(self.source);self.source.currentTextChanged.connect(lambda v:self.global_stop('source',v))
+        self.coco_connect=self.button(top,'Connect COCO',lambda:self.engine.post('connect_pad',self.padip.text().strip()))
+        self.source=QtWidgets.QComboBox();self.source.addItems(['PC','COCO','XBOX']);top.addWidget(self.source)
+        self.source.textActivated.connect(self.select_controller)
         self.button(top,'POWER ON',lambda:self.engine.post('power',True))
         b=self.button(top,'POWER OFF',lambda:self.global_stop('stop',True));b.setStyleSheet('background:#713542')
         b=self.button(top,'STOP',self.stop);b.setStyleSheet('background:#b95823;font-weight:bold;padding:12px')
         safety=QtWidgets.QHBoxLayout();outer.addLayout(safety)
+        self.xbox_process=QtCore.QProcess(self)
+        self.xbox_process.readyReadStandardOutput.connect(self.xbox_output)
+        self.xbox_process.finished.connect(self.xbox_finished)
+        self.xbox_process.errorOccurred.connect(self.xbox_error)
+        self.xbox_active=False
+        self.xbox_stopping=False
         self.arm_live_layout=QtWidgets.QHBoxLayout();outer.addLayout(self.arm_live_layout)
         emergency=self.button(safety,'E-STOP',lambda:self.global_stop('estop'))
         emergency.setStyleSheet('background:#c6283c;color:white;font-size:18px;font-weight:bold;padding:12px;')
-        self.button(safety,'Desbloquear E-STOP',lambda:self.global_stop('estop_reset'))
-        self.button(safety,'Dar control a COCO',lambda:self.source.setCurrentText('COCO'))
-        self.button(safety,'Recuperar control PC',lambda:self.source.setCurrentText('PC'))
+        self.button(safety,'Recuperar Control PC',lambda:self.select_controller('PC'))
+        self.button(safety,'Dar Control COCO',lambda:self.select_controller('COCO'))
+        self.xbox_button=self.button(safety,'Dar Control XBOX',lambda:self.select_controller('XBOX'))
         self.cut_loss=QtWidgets.QCheckBox('Apagar relays al perder comunicación')
         self.cut_loss.setChecked(bool(self.engine.runtime['cut_relays_on_loss']))
         self.cut_loss.toggled.connect(lambda v:self.engine.post('policy',v));safety.addWidget(self.cut_loss)
@@ -1483,6 +1507,7 @@ class Window(QtWidgets.QMainWindow):
         right.removeWidget(self.log);outer.addWidget(self.log);self.log.setMaximumHeight(65)
         self.workspaces.currentChanged.connect(self.workspace_changed)
         self.button(safety,'Reset odometría',lambda:self.global_stop('reset'))
+        self.button(safety,'Desbloquear paro',lambda:self.global_stop('estop_reset'))
         self.arm_workspace.timer.stop()
         self.timer=QtCore.QTimer(self);self.timer.timeout.connect(lambda:self.engine.post('heartbeat'));self.timer.start(100)
         self.engine.start();self.apply_geometry()
@@ -1500,6 +1525,50 @@ class Window(QtWidgets.QMainWindow):
         else:self.engine.post('coco_reference',(key,ref,None))
 
     def message(self,text):self.notice.setText(text);self.log.appendPlainText(text)
+    def select_controller(self,owner):
+        process=self.xbox_process
+        if owner!='XBOX':
+            self.global_stop('select_pad',(None,owner,self.padip.text().strip() if owner=='COCO' else None))
+            if process.state()!=QtCore.QProcess.ProcessState.NotRunning:
+                self.xbox_stopping=True
+                self.xbox_button.setEnabled(False)
+                process.kill()
+            return
+        if self.xbox_stopping:return
+        if self.xbox_active:
+            self.global_stop('source','COCO')
+            return
+        if process.state()!=QtCore.QProcess.ProcessState.NotRunning:return
+        self.global_stop()
+        self.xbox_stopping=False
+        self.coco_connect.setEnabled(False)
+        self.xbox_button.setEnabled(False)
+        process.start(sys.executable,[str(Path(__file__).with_name('Xbox_COCO_Adapter.py')),
+                                      '--connect-main','--managed'])
+
+    def xbox_output(self):
+        while self.xbox_process.canReadLine():
+            line=bytes(self.xbox_process.readLine()).decode(errors='replace').strip()
+            if line.startswith('READY ') and not self.xbox_stopping:
+                self.xbox_active=True
+                self.global_stop('select_pad',(int(line.split()[1]),'COCO',None))
+                self.xbox_button.setEnabled(True)
+                self.message('Adaptador Xbox listo. Comprueba el mando en su ventana.')
+
+    def xbox_error(self,error):
+        if error==QtCore.QProcess.ProcessError.FailedToStart:
+            self.xbox_finished()
+
+    def xbox_finished(self,*_args):
+        if self.xbox_active and not self.xbox_stopping:
+            self.global_stop('select_pad',(None,'PC',None))
+        self.xbox_active=False
+        self.xbox_button.setEnabled(True)
+        self.coco_connect.setEnabled(True)
+        error=bytes(self.xbox_process.readAllStandardError()).decode(errors='replace').strip()
+        self.message(error.splitlines()[-1] if error and not self.xbox_stopping else 'Adaptador Xbox cerrado')
+        self.xbox_stopping=False
+
     def global_stop(self,kind='stop',value=None):
         self.holding=False
         if hasattr(self,'arm_workspace'):self.arm_workspace.cancel_motion()
@@ -1747,6 +1816,7 @@ class Window(QtWidgets.QMainWindow):
             self.distance_feedback.setText(f"Saved {calibration['side']}: indicated {calibration['indicated_cm']:.2f} cm / actual {calibration['measured_cm']:.2f} cm · factor {calibration['ratio']:.4f}")
         if hasattr(self,'arm_workspace'):self.arm_workspace.receive_state(s)
         owner=s.get('source',self.source.currentText())
+        if owner=='COCO' and self.xbox_active:owner='XBOX'
         if owner!=self.source.currentText():
             self.holding=False
             blocker=QtCore.QSignalBlocker(self.source)
@@ -1770,7 +1840,7 @@ class Window(QtWidgets.QMainWindow):
         arm_state='moviendo' if s.get('arm_busy') else 'en espera'
         arm_note=s.get('arm_error') or f'PCA9685 {pca_status} · pose de servos estimada · {arm_state}'
         self.arm_owner_status.setText(f"Propietario: {self.source.currentText()} · AGV {'ONLINE' if fresh else 'OFFLINE'} · {arm_note}")
-        if self.source.currentText()=='COCO' and fresh:
+        if self.source.currentText() in ('COCO','XBOX') and fresh:
             angles=s.get('arm_angles')
             if isinstance(angles,list) and len(angles)==4:
                 self.arm_preview_angles=np.array(angles,dtype=float)
@@ -1816,6 +1886,10 @@ class Window(QtWidgets.QMainWindow):
         super().changeEvent(event)
     def closeEvent(self,event):
         self.global_stop()
+        if self.xbox_process.state()!=QtCore.QProcess.ProcessState.NotRunning:
+            self.xbox_stopping=True
+            self.xbox_process.kill()
+            self.xbox_process.waitForFinished(1000)
         if hasattr(self,'arm_workspace'):
             self.arm_workspace.timer.stop()
             self.arm_workspace._save_vision_config(silent=True)
