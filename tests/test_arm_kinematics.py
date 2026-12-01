@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from arm import ArmKinematics
+from kinematics.arm import ArmKinematics
 
 
 class ArmKinematicsTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 import math
 import unittest
 import numpy as np
-from coind6.protocol import Point
-from lidar_filters import filter_scan, partition_scan
-from core import Geometry, Odometry, single_encoder_pose
+from navigation.coind6.protocol import Point
+from navigation.lidar_filters import filter_scan, partition_scan
+from control.core import Geometry, Odometry, single_encoder_pose
 
 
 class FilterTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from core import Odometry, SingleEncoderMove, HeadingHold
+from control.core import Odometry, SingleEncoderMove, HeadingHold
 
 
 class SingleEncoderMoveTests(unittest.TestCase):
@@ -76,7 +76,7 @@ class SingleEncoderMoveTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'continuity lost'):hold.output(self.odom,.2,command)
 
     def test_routine_distance_uses_selected_encoder_and_imu(self):
-        from app import Engine
+        from gui.main import Engine
         import time
         engine=Engine();self.addCleanup(engine.pool.shutdown)
         engine.robot=object();engine.last_robot=time.monotonic()
@@ -86,7 +86,7 @@ class SingleEncoderMoveTests(unittest.TestCase):
         self.assertEqual(engine.primitive.side,'right')
 
     def test_live_heading_resets_after_turn_or_direction_change(self):
-        from app import Engine
+        from gui.main import Engine
         engine=Engine();self.addCleanup(engine.pool.shutdown)
         engine.odom.imu_valid=True;engine.odom.imu_yaw=10
         engine.set_live_drive((85,85),0)

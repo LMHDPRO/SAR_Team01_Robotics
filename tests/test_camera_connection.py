@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import threading
 import unittest
 from unittest.mock import Mock, patch
-from camera_connection import prepare_arm_stream
+from vision.camera_connection import prepare_arm_stream
 
 
 class CameraConnectionTests(unittest.TestCase):
@@ -75,7 +75,7 @@ class CameraIntegrationTests(unittest.TestCase):
         cls.app=QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
     def test_arm_and_agv_panel_modes_and_startup_watchdog(self):
-        from cameras import CameraPanel
+        from gui.cameras import CameraPanel
         from PySide6 import QtCore
         import time
         arm=CameraPanel('Arm',{},arm_camera_api=True);agv=CameraPanel('AGV',{})
@@ -94,10 +94,10 @@ class CameraIntegrationTests(unittest.TestCase):
         finally:arm.shutdown();agv.shutdown()
 
     def test_arm_vision_worker_prepares_api_before_opening_video(self):
-        from robotarm_v7 import VisionThread
+        from gui.robotarm_v7 import VisionThread
         worker=VisionThread('192.168.3.17',arm_camera_api=True)
         cv=Mock();cv.VideoCapture.return_value.isOpened.return_value=True
-        with patch('camera_connection.prepare_arm_stream',return_value='http://camera/api/stream/7') as prepare:
+        with patch('vision.camera_connection.prepare_arm_stream',return_value='http://camera/api/stream/7') as prepare:
             self.assertTrue(worker._open_source(cv))
             prepare.assert_called_once()
             self.assertEqual(cv.VideoCapture.call_args.args[0],'http://camera/api/stream/7')

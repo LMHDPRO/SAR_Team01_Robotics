@@ -5,8 +5,8 @@ import threading
 import time
 import unittest
 from pathlib import Path
-from coind6.acquisition import TCPSource, Acquisition, DemoSource
-from coind6.protocol import START, STOP
+from navigation.coind6.acquisition import TCPSource, Acquisition, DemoSource
+from navigation.coind6.protocol import START, STOP
 
 class FakeBridge:
     def __init__(self, handler):

@@ -1,14 +1,14 @@
 import unittest
 import time
 from unittest.mock import Mock
-from pickup_sequence import PickupSequence
-from app import Engine
+from control.pickup_sequence import PickupSequence
+from gui.main import Engine
 
 
 class PickupTests(unittest.TestCase):
     def test_pickup_steps_wait_and_keep_gripper_closed_through_safe_rescue(self):
         seq=PickupSequence(0)
-        from pickup_sequence import pickup_servo_target
+        from control.pickup_sequence import pickup_servo_target
         step=seq.next_step(0)
         now=0.
         while step:
@@ -25,7 +25,7 @@ class PickupTests(unittest.TestCase):
 
     def test_pick_and_release_approach_at_taught_pitch_and_height(self):
         import numpy as np
-        from arm import ArmKinematics
+        from kinematics.arm import ArmKinematics
         model = ArmKinematics()
         taught = (117, 71, 159, 178)
         contact, frames = model.compute_fk(taught)
@@ -44,7 +44,7 @@ class PickupTests(unittest.TestCase):
                     self.assertLess(abs(xyz[2]-contact[2]), 2)
 
     def test_release_opens_only_after_reaching_drop_pose(self):
-        from pickup_sequence import pickup_servo_target
+        from control.pickup_sequence import pickup_servo_target
         seq = PickupSequence(0, release=True)
         step = seq.next_step(0)
         now = 0

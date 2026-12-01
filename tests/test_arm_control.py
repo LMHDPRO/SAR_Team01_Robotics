@@ -2,7 +2,7 @@ import time
 import unittest
 import numpy as np
 
-from app import Engine
+from gui.main import Engine
 
 
 class RecordingLink:

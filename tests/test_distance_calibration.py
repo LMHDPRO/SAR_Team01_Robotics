@@ -4,7 +4,7 @@ import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from app import Engine
+from gui.main import Engine
 
 
 class DistanceCalibrationTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class DistanceCalibrationTests(unittest.TestCase):
             # The other encoder is deliberately wrong.
             setattr(engine.odom,'right' if side=='left' else 'left',-12345)
             with tempfile.TemporaryDirectory() as folder:
-                with patch('app.__file__',str(Path(folder)/'app.py')):
+                with patch('gui.main.__file__',str(Path(folder)/'app.py')):
                     engine.handle('distance_apply',45)
                 saved=json.loads((Path(folder)/'settings.json').read_text())
                 self.assertAlmostEqual(saved['scale_l' if side=='left' else 'scale_r'],.9)

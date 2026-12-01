@@ -8,8 +8,7 @@
 #include <lwip/sockets.h>
 #include <errno.h>
 
-const char* WIFI_SSID="No_Disponible";
-const char* WIFI_PASSWORD="Mapache2003";
+#include "wifi_secrets.h"
 constexpr int ARM_X=2,ARM_Y=1,ARM_SW=5;
 constexpr int AGV_X=4,AGV_Y=3,AGV_SW=6;
 constexpr int ENC_CLK=7,ENC_DT=8,ENC_SW=9,DM_PIN=10;

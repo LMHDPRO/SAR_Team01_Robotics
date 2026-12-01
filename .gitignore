@@ -4,3 +4,6 @@ __pycache__/
 capturas_lidar/
 lidar_settings.json
 aruco_agv_reference.json
+firmware/*/wifi_secrets.h
+xbox_coco_*.jsonl
+!docs/commissioning/*.jsonl

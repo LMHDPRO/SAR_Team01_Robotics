@@ -5,8 +5,8 @@ import time
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from aruco_alignment import ArucoAlignment, TARGET_DISTANCE_MM
-from app import Engine
+from vision.aruco_alignment import ArucoAlignment, TARGET_DISTANCE_MM
+from gui.main import Engine
 
 
 class AlignmentTests(unittest.TestCase):

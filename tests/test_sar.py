@@ -1,7 +1,7 @@
 import unittest,time,socket
 from unittest.mock import patch
-from app import Engine,Link
-from core import Geometry,distance_scale
+from gui.main import Engine,Link
+from control.core import Geometry,distance_scale
 class Sink:
  def __init__(self):self.messages=[]
  def send(self,s):self.messages.append(s)
@@ -44,7 +44,7 @@ class SarTests(unittest.TestCase):
  def test_async_connection_does_not_block_engine(self):
   e=Engine()
   def slow(*args):time.sleep(.15);return Sink()
-  with patch('app.Link',side_effect=slow),patch.object(e,'save_runtime'):
+  with patch('gui.main.Link',side_effect=slow),patch.object(e,'save_runtime'):
    start=time.monotonic();e.request_link('pad','127.0.0.1');self.assertLess(time.monotonic()-start,.05)
    e.pending_links['pad'][1].result(timeout=3);e.poll_links();self.assertIsInstance(e.pad,Sink)
   e.pool.shutdown()
@@ -53,7 +53,7 @@ class SarTests(unittest.TestCase):
   try:link.urgent('ESTOP\n');self.assertEqual(b.recv(100),b'\nESTOP\n')
   finally:a.close();b.close()
  def test_wait_route(self):
-  from core import Wait,Odometry,validate_routine
+  from control.core import Wait,Odometry,validate_routine
   self.assertEqual(validate_routine([['wait',1]]),[('wait',1.)])
   with self.assertRaises(ValueError):validate_routine([['wait',-1]])
   o=Odometry();w=Wait(1,o,0);self.assertEqual(w.output(o,.5),(0,0));self.assertFalse(w.done)
@@ -73,7 +73,7 @@ class SarTests(unittest.TestCase):
    e.post('power',True);pump(.2);self.assertEqual(robot.armed,1);self.assertEqual(robot.pwm,(0,0))
   finally:e.quit=True;e.join(2);robot.quit=True;robot.join(2)
  def test_one_stalled_wheel_stops_distance_motion(self):
-  from core import Primitive,Odometry
+  from control.core import Primitive,Odometry
   o=Odometry();p=Primitive('distance',50,o,Geometry(),0)
   o.right=50
   with self.assertRaisesRegex(RuntimeError,'Wheel 1'):p.output(o,1.6)

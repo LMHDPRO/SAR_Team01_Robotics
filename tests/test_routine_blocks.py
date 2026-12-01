@@ -3,9 +3,9 @@ import time
 import unittest
 from unittest.mock import Mock
 
-from app import Engine
-from core import validate_routine
-from routine_blocks import ArmRoutineBlock, ArucoRoutineBlock
+from gui.main import Engine
+from control.core import validate_routine
+from control.routine_blocks import ArmRoutineBlock, ArucoRoutineBlock
 
 
 class RoutineBlockTests(unittest.TestCase):
@@ -131,7 +131,7 @@ class RoutineBlockTests(unittest.TestCase):
             self.assertTrue(any(m.startswith('ARM:') for m in e.robot.commands))
             self.assertNotIn('STOP\n',e.robot.commands)
             # Advance only the sequence clock; exercise the real telemetry and queue.
-            from pickup_sequence import PickupSequence
+            from control.pickup_sequence import PickupSequence
             from unittest.mock import patch
             observe = PickupSequence.observe
             origins = {}

@@ -4,8 +4,8 @@ from concurrent.futures import Future
 
 import numpy as np
 
-from app import Engine
-from Xbox_COCO_Adapter import Controls, Input, stick
+from gui.main import Engine
+from gui.Xbox_COCO_Adapter import Controls, Input, stick
 
 
 class RecordedRobot:

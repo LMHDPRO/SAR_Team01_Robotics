@@ -7,8 +7,7 @@
 // =====================================================
 // CONFIGURACIÓN WIFI
 // =====================================================
-const char *WIFI_SSID = "No_Disponible";
-const char *WIFI_PASSWORD = "Mapache2003";
+#include "wifi_secrets.h"
 
 // =====================================================
 // CONFIGURACIÓN DE STREAMING

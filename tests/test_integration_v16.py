@@ -8,11 +8,11 @@ from unittest.mock import Mock, patch
 import cv2
 import numpy as np
 from PySide6 import QtCore, QtWidgets
-from app import Engine, Window
-from arm import ArmKinematics
-from arm_workspace import ArmWorkspace
-from camera_worker import detect,load_calibration
-from robotarm_v7 import RobotKinematics
+from gui.main import Engine, Window
+from kinematics.arm import ArmKinematics
+from gui.arm_workspace import ArmWorkspace
+from vision.camera_worker import detect,load_calibration
+from gui.robotarm_v7 import RobotKinematics
 
 APP=QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
@@ -49,10 +49,10 @@ class IntegrationTests(unittest.TestCase):
         arm.motion_profile.setCurrentIndex(1)
         start = np.array([85.,100.,120.,80.])
         arm.sync_pose(start, 35)
-        with patch('arm_workspace.time.monotonic', return_value=100):
+        with patch('gui.arm_workspace.time.monotonic', return_value=100):
             arm.btn_home.click()
         for elapsed, fraction in [(0.5, 0.103515625), (1, 0.5), (2, 1)]:
-            with patch('arm_workspace.time.monotonic', return_value=100+elapsed):
+            with patch('gui.arm_workspace.time.monotonic', return_value=100+elapsed):
                 arm._control_loop_tick()
             expected = start + (arm.robot.startup_angles - start) * fraction
             np.testing.assert_allclose(arm.current_physical_angles, expected)
@@ -110,7 +110,10 @@ class IntegrationTests(unittest.TestCase):
             arm=ArmWorkspace(Engine())
         arm.timer.stop()
         arm.fk_sliders[1].setValue(950)
-        for _ in range(12):arm._control_loop_tick()
+        # Allow the linear preview to travel from the configured startup pose.
+        travel = abs(arm.current_physical_angles[1] - 95)
+        ticks = int(np.ceil(travel / (arm.max_speed_degs * .05)))
+        for _ in range(ticks):arm._control_loop_tick()
         self.assertAlmostEqual(arm.current_physical_angles[1],95)
         arm.cancel_motion()
         self.assertEqual(arm.fk_sliders[1].value(),950)

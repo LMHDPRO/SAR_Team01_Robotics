@@ -1,8 +1,8 @@
 import os,math,socket,time,threading,json,unittest
 from unittest.mock import patch
 os.environ.setdefault('QT_QPA_PLATFORM','offscreen')
-from core import Geometry,Odometry,ImuTurn
-from app import Engine,Window
+from control.core import Geometry,Odometry,ImuTurn
+from gui.main import Engine,Window
 from PySide6 import QtWidgets
 _runtime_patch=patch.object(Engine,'save_runtime');_runtime_patch.start()
 
@@ -10,7 +10,7 @@ def frame(ms=0,l=0,r=0,heading=0,**kw):
  t=dict(protocol=1,boot_id=1,seq=ms+1,ms=ms,tl=l,tr=r,pl=0,pr=0,armed=0,imu=1,heading=heading,imu_age_ms=0,imu_read_ok=1,cg=3,cs=3,ca=3,cm=3);t.update(kw);return t
 class DifferentialTests(unittest.TestCase):
  def test_raw_tick_target_stops_and_retains_coasting(self):
-  from core import WheelCapture
+  from control.core import WheelCapture
   capture=WheelCapture('left',1,frame(l=100),Geometry(tpr_l=1000),0,80,target_ticks=20)
   self.assertEqual(capture.output(frame(l=81),.2),(80,0))
   self.assertEqual(capture.output(frame(l=80),.3),(0,0))
@@ -115,7 +115,7 @@ class PreciseImuTests(unittest.TestCase):
     self.assertTrue(p.done);self.assertLessEqual(abs(o.imu_yaw-target),2)
     self.assertEqual((o.left,o.right),(0,0))
  def test_routine_mode_round_trip_and_dispatch(self):
-  from core import validate_routine
+  from control.core import validate_routine
   steps=validate_routine(json.loads(json.dumps([['imu_precise',-180]])))
   e=Engine();e.robot=object();e.telemetry={'armed':1,'protocol':1};e.last_robot=time.monotonic();e.odom.imu_valid=True
   e.handle('routine',(steps,85))
@@ -260,7 +260,7 @@ class GuiTests(unittest.TestCase):
 
 class Version04Tests(unittest.TestCase):
  def test_routine_validation_and_cancellation(self):
-  from core import validate_routine
+  from control.core import validate_routine
   self.assertEqual(validate_routine([['distance',20],['turn',-90]]),[('distance',20.0),('turn',-90.0)])
   for bad in ([],[['distance',0]],[['distance',201]],[['turn',float('nan')]],[['bad',2]]):
    with self.assertRaises(ValueError):validate_routine(bad)
@@ -272,7 +272,7 @@ class Version04Tests(unittest.TestCase):
   e.halt();self.assertFalse(e.routine);self.assertIsNone(e.primitive);self.assertEqual(e.robot.commands[-1],'STOP\n')
   e.handle('stop',True);self.assertEqual(e.robot.commands[-1],'POWER:0\n')
  def test_partial_stalled_capture_is_calibratable(self):
-  from core import WheelCapture,wheel_correction
+  from control.core import WheelCapture,wheel_correction
   p=WheelCapture('left',1,frame(),Geometry(),0,110)
   self.assertEqual(p.output(frame(100,l=-256),.1),(110,0))
   self.assertEqual(p.output(frame(3000,l=-256),3),(0,0))
@@ -280,13 +280,13 @@ class Version04Tests(unittest.TestCase):
   self.assertTrue(report['done']);tpr,sign,motor=wheel_correction(report,.75,1)
   self.assertAlmostEqual(tpr,256/.75);self.assertEqual((sign,motor),(-1,1))
  def test_manual_stop_capture_and_backward_motor(self):
-  from core import WheelCapture,wheel_correction
+  from control.core import WheelCapture,wheel_correction
   g=Geometry(motor_r=-1);p=WheelCapture('right',1,frame(),g,0,110)
   p.output(frame(100,r=100),.1);p.stop('Operator stop',.2)
   p.output(frame(700,r=120),.7)
   self.assertTrue(p.done);self.assertEqual(wheel_correction(p.report(),.5,-1),(240,-1,1))
  def test_bad_capture_rejected(self):
-  from core import wheel_correction
+  from control.core import wheel_correction
   base=dict(side='left',ticks=300,other_ticks=0,valid=True,done=True,motor_sign=1)
   for extra in ({'ticks':0},{'valid':False},{'other_ticks':250},{'done':False}):
    with self.assertRaises(ValueError):wheel_correction(dict(base,**extra),.75,1)
@@ -311,7 +311,7 @@ class Version04Tests(unittest.TestCase):
 
 class FixRegressionTests(unittest.TestCase):
  def test_learned_encoder_signs_fix_pivot_translation(self):
-  from core import wheel_correction
+  from control.core import wheel_correction
   g=Geometry(imu_sign=-1);base=dict(other_ticks=0,done=True,valid=True,motor_sign=1)
   g.tpr_l,g.sign_l,g.motor_l=wheel_correction(dict(base,side='left',ticks=-300),1,1)
   g.tpr_r,g.sign_r,g.motor_r=wheel_correction(dict(base,side='right',ticks=300),1,1)

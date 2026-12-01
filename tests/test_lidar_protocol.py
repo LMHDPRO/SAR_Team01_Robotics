@@ -4,9 +4,9 @@ import random
 import tempfile
 import time
 import unittest
-from coind6.protocol import Decoder, Point, Packet, START, STOP
-from coind6.scans import ScanAssembler, cartesian
-from coind6.acquisition import Acquisition, DemoSource, ReplaySource
+from navigation.coind6.protocol import Decoder, Point, Packet, START, STOP
+from navigation.coind6.scans import ScanAssembler, cartesian
+from navigation.coind6.acquisition import Acquisition, DemoSource, ReplaySource
 
 MANUAL = bytes.fromhex('AA 55 00 02 01 00 81 00 8A B5 90 A1 0F 20 43 1F')
 SDK = bytes.fromhex('AA 55 00 02 01 00 81 00 78 47 90 A1 0F 20 43 1F')

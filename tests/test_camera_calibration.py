@@ -8,9 +8,9 @@ import cv2
 import numpy as np
 from PySide6 import QtWidgets
 
-from camera_calibration import CalibrationSession
-from camera_worker import load_calibration
-from cameras import CameraPanel
+from vision.camera_calibration import CalibrationSession
+from vision.camera_worker import load_calibration
+from gui.cameras import CameraPanel
 
 
 class CameraCalibrationTests(unittest.TestCase):

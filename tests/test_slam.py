@@ -7,8 +7,8 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 import numpy as np
-from slam import LocalSLAM, transform, relative_prediction
-from lidar_guidance import sector_ranges, checkpoint_delta, motor_spin, spin_during_scan
+from navigation.slam import LocalSLAM, transform, relative_prediction
+from navigation.lidar_guidance import sector_ranges, checkpoint_delta, motor_spin, spin_during_scan
 
 
 def room():
@@ -24,7 +24,7 @@ def room():
 
 class SLAMTests(unittest.TestCase):
     def test_exploration_colors_only_rays_with_valid_endpoints(self):
-        from lidar_exploration import ExplorationGrid
+        from navigation.lidar_exploration import ExplorationGrid
         grid=ExplorationGrid(resolution=.1)
         grid.update([0.05,.05],[[.55,.05]])
         self.assertIn((2,0),grid.observed)
@@ -37,8 +37,8 @@ class SLAMTests(unittest.TestCase):
         self.assertGreater(rect[2],0)
 
     def test_calibration_retains_all_nonzero_raw_returns(self):
-        from coind6.protocol import Point
-        from lidar_calibration import raw_calibration_points
+        from navigation.coind6.protocol import Point
+        from navigation.lidar_calibration import raw_calibration_points
         points=[Point(0,50,1,False),Point(180,13000,1,False),Point(90,0,1,False)]
         result=raw_calibration_points(points,(.115,0))
         np.testing.assert_allclose(result,[[.165,0],[-12.885,0]],atol=1e-8)
@@ -134,8 +134,8 @@ class SLAMTests(unittest.TestCase):
 
 class WorkspaceTests(unittest.TestCase):
     def test_automatic_return_starts_one_routine_and_stops_on_finish(self):
-        from app import Window
-        from lidar_workspace import LidarWorkspace
+        from gui.main import Window
+        from navigation.lidar_workspace import LidarWorkspace
         from unittest.mock import Mock
         with patch.object(LidarWorkspace, 'load'):
             panel = LidarWorkspace()
@@ -152,7 +152,7 @@ class WorkspaceTests(unittest.TestCase):
         panel.trial_motion_requested.connect(lambda mode: Window.run_lidar_trial(window,mode))
         panel.stop_requested.connect(window.stop)
         panel.trial_mode.setCurrentIndex(2)
-        with tempfile.TemporaryDirectory() as tmp, patch('lidar_workspace.__file__', str(Path(tmp)/'module.py')):
+        with tempfile.TemporaryDirectory() as tmp, patch('navigation.lidar_workspace.__file__', str(Path(tmp)/'module.py')):
             panel.trial_button.click()
             window.engine.post.assert_called_once_with('routine',([('wait',2),('distance',30),('wait',1),('distance',-30)],85,'left'))
             panel.trial_button.click()
@@ -161,7 +161,7 @@ class WorkspaceTests(unittest.TestCase):
 
     def test_manual_trial_records_telemetry_and_finishes_on_timeout(self):
         import json
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace, 'load'):
             panel = LidarWorkspace()
         panel.timer.stop()
@@ -169,7 +169,7 @@ class WorkspaceTests(unittest.TestCase):
         state = dict(fresh=True, imu_valid=True, single_left=(0,0,0), telemetry=dict(tl=7,tr=9))
         panel.receive_state(state)
         panel.lidar_fresh = True
-        with tempfile.TemporaryDirectory() as tmp, patch('lidar_workspace.__file__', str(Path(tmp)/'module.py')):
+        with tempfile.TemporaryDirectory() as tmp, patch('navigation.lidar_workspace.__file__', str(Path(tmp)/'module.py')):
             panel.toggle_trial()
             panel.receive_state(state)
             panel.trial_start -= 31
@@ -186,7 +186,7 @@ class WorkspaceTests(unittest.TestCase):
         cls.app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
     def test_calibration_sliders_preview_and_apply_same_sector(self):
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace,'load'):panel=LidarWorkspace()
         panel.timer.stop();panel.robot_stationary=True;panel.lidar_fresh=True
         panel.sector_center.setValue(0);panel.sector_width.setValue(180);panel.reset_map(save=False)
@@ -213,7 +213,7 @@ class WorkspaceTests(unittest.TestCase):
         panel.shutdown();panel.close()
 
     def test_mount_and_pose_reset_without_hardware(self):
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace, 'load'):
             panel = LidarWorkspace()
         panel.timer.stop()
@@ -233,7 +233,7 @@ class WorkspaceTests(unittest.TestCase):
 
     def test_inspection_applies_selected_mask_without_disabling_imu(self):
         from PySide6 import QtCore
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace,'load'):panel=LidarWorkspace()
         panel.timer.stop();panel.odom.setChecked(True)
         panel.sector_center.setValue(180);panel.sector_width.setValue(120)
@@ -249,7 +249,7 @@ class WorkspaceTests(unittest.TestCase):
 
     def test_front_calibration_uses_selected_return_and_starts_new_map(self):
         from PySide6 import QtCore, QtTest
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace,'load'):panel=LidarWorkspace()
         panel.timer.stop();panel.robot_stationary=True;panel.lidar_fresh=True;panel.show()
         panel.inspection_time=time.monotonic();panel.inspection_points=np.array([[-.89,0.]])
@@ -275,7 +275,7 @@ class WorkspaceTests(unittest.TestCase):
         panel.shutdown();panel.close()
 
     def test_calibration_fit_live_and_refresh(self):
-        from lidar_calibration import LidarCalibrationWizard
+        from navigation.lidar_calibration import LidarCalibrationWizard
         wizard=LidarCalibrationWizard([[9.,0.],[-1.,1.]],(.115,0,25,.1,12),sector_center=0,sector_width=180)
         wizard.show();self.app.processEvents();wizard.fit_points()
         x_range,_=wizard.plot.getViewBox().viewRange()
@@ -294,9 +294,9 @@ class WorkspaceTests(unittest.TestCase):
         wizard.close()
 
     def test_calibration_direction_matches_mapper_and_screen_x(self):
-        from coind6.protocol import Point
-        from lidar_calibration import LidarCalibrationWizard, raw_calibration_points
-        from lidar_filters import partition_scan
+        from navigation.coind6.protocol import Point
+        from navigation.lidar_calibration import LidarCalibrationWizard, raw_calibration_points
+        from navigation.lidar_filters import partition_scan
         points=[Point(angle,1000,1,False) for angle in (0,90,180,270)]
         origin=(.115,0.)
         for index in range(4):
@@ -316,7 +316,7 @@ class WorkspaceTests(unittest.TestCase):
             wizard.close()
 
     def test_sector_only_keeps_current_orientation(self):
-        from lidar_calibration import LidarCalibrationWizard
+        from navigation.lidar_calibration import LidarCalibrationWizard
         wizard=LidarCalibrationWizard([[1.115,0]],(.115,0,0,0,12),current_angle=37,sector_center=170,sector_width=80)
         wizard.keep_orientation()
         self.assertEqual(wizard.stage,1);self.assertEqual(wizard.candidate,37)
@@ -324,10 +324,10 @@ class WorkspaceTests(unittest.TestCase):
         wizard.close()
 
     def test_manual_sensor_rotation_matches_mapper_and_is_applied_only_on_save(self):
-        from coind6.protocol import Point
-        from lidar_calibration import raw_calibration_points
-        from lidar_filters import partition_scan
-        from lidar_workspace import LidarWorkspace
+        from navigation.coind6.protocol import Point
+        from navigation.lidar_calibration import raw_calibration_points
+        from navigation.lidar_filters import partition_scan
+        from navigation.lidar_workspace import LidarWorkspace
         from PySide6 import QtCore
         points=[Point(90,1000,1,False),Point(0,1000,1,False)]
         with patch.object(LidarWorkspace,'load'):panel=LidarWorkspace()
@@ -346,7 +346,7 @@ class WorkspaceTests(unittest.TestCase):
         panel.shutdown();panel.close()
 
     def test_robot_draw_follows_pose_and_keeps_sensor_offset(self):
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace,'load'):panel=LidarWorkspace()
         panel.timer.stop();panel.draw_robot(np.array([1.,2.,math.pi/2]))
         tail, tip = np.column_stack(panel.robot_direction.getData())[:2]
@@ -359,7 +359,7 @@ class WorkspaceTests(unittest.TestCase):
 
     def test_checkpoint_requires_recent_live_accepted_localization(self):
         from unittest.mock import Mock
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace,'load'):panel=LidarWorkspace()
         panel.timer.stop()
         panel.live=True;panel.reader=Mock();panel.reader.is_alive.return_value=True
@@ -374,8 +374,8 @@ class WorkspaceTests(unittest.TestCase):
         panel.reader=None;panel.shutdown()
 
     def test_acquisition_to_map_and_export(self):
-        from lidar_workspace import LidarWorkspace
-        from coind6.acquisition import Acquisition, DemoSource
+        from navigation.lidar_workspace import LidarWorkspace
+        from navigation.coind6.acquisition import Acquisition, DemoSource
         with patch.object(LidarWorkspace, 'load'):
             panel = LidarWorkspace()
         panel.timer.stop(); panel.live = False
@@ -388,7 +388,7 @@ class WorkspaceTests(unittest.TestCase):
             self.assertTrue(panel.result['accepted'])
             with tempfile.TemporaryDirectory() as tmp:
                 destination = str(Path(tmp)/'map.npz')
-                with patch('lidar_workspace.QtWidgets.QFileDialog.getSaveFileName', return_value=(destination, '')):
+                with patch('navigation.lidar_workspace.QtWidgets.QFileDialog.getSaveFileName', return_value=(destination, '')):
                     panel.export()
                 with np.load(destination) as saved:
                     self.assertEqual(saved['map_xy_m'].shape[1], 2)
@@ -403,7 +403,7 @@ class WorkspaceTests(unittest.TestCase):
 
     def test_finish_waits_for_pending_scan_and_keeps_map_on_reset(self):
         from concurrent.futures import Future
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace,'load'):
             panel=LidarWorkspace()
         panel.timer.stop();panel.odom.setChecked(True)
@@ -425,9 +425,9 @@ class WorkspaceTests(unittest.TestCase):
         from concurrent.futures import Future
         from unittest.mock import Mock
         from queue import Queue
-        from coind6.protocol import Point
-        from coind6.scans import Scan
-        from lidar_workspace import LidarWorkspace
+        from navigation.coind6.protocol import Point
+        from navigation.coind6.scans import Scan
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace,'load'):panel=LidarWorkspace()
         panel.timer.stop();panel.live=True;panel.future=Future()
         now=time.monotonic();scan=Scan(1,(Point(0,1000,100,False),),now-.1,now,'ring',False)
@@ -442,7 +442,7 @@ class WorkspaceTests(unittest.TestCase):
         from concurrent.futures import Future
         from unittest.mock import Mock
         from queue import Queue
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace,'load'):panel=LidarWorkspace()
         panel.timer.stop();panel.live=True
         panel.scan_item.setData([1,2],[1,2]);panel.future=Future();panel.job_generation=panel.generation
@@ -458,7 +458,7 @@ class WorkspaceTests(unittest.TestCase):
         panel.reader=None;panel.shutdown()
 
     def test_single_encoder_requires_imu_and_resets_on_discontinuity(self):
-        from lidar_workspace import LidarWorkspace
+        from navigation.lidar_workspace import LidarWorkspace
         with patch.object(LidarWorkspace, 'load'):
             panel = LidarWorkspace()
         panel.timer.stop(); panel.odom.setChecked(True)

@@ -9,11 +9,11 @@ from unittest.mock import Mock, patch
 import cv2
 import numpy as np
 from PySide6 import QtGui, QtWidgets
-from app import Engine, Window
-from arm_workspace import ArmWorkspace
-from camera_worker import create_detector, detect, rotate_preview, run as run_camera_worker
-from cameras import CameraPanel
-from robotarm_v7 import VisionThread
+from gui.main import Engine, Window
+from gui.arm_workspace import ArmWorkspace
+from vision.camera_worker import create_detector, detect, rotate_preview, run as run_camera_worker
+from gui.cameras import CameraPanel
+from gui.robotarm_v7 import VisionThread
 
 
 APP=QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
@@ -21,7 +21,7 @@ APP=QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
 class CameraPreviewTests(unittest.TestCase):
     def test_routine_button_starts_at_the_selected_pick_step(self):
-        with patch.object(Engine,'start'), patch.object(Engine,'join'), patch('cameras.CamerasPage.save'):
+        with patch.object(Engine,'start'), patch.object(Engine,'join'), patch('gui.cameras.CamerasPage.save'):
             window=Window()
             try:
                 window.routine_steps=[('aruco',None),('pickup',None),('wait',1)]
@@ -36,7 +36,7 @@ class CameraPreviewTests(unittest.TestCase):
                 window.engine.pool.shutdown()
 
     def test_routine_preview_reuses_camera_frame_and_clears_on_stop(self):
-        with patch('cameras.CamerasPage.save'):
+        with patch('gui.cameras.CamerasPage.save'):
             window=Window()
             try:
                 panel=window.cameras.panels[0]
@@ -147,9 +147,9 @@ class CameraPreviewTests(unittest.TestCase):
         class StopRetry(Exception):pass
         config={'url':'http://camera/stream','dictionary':'DICT_4X4_50','marker_mm':35}
 
-        with patch('camera_worker.cv2.VideoCapture',side_effect=[first,second]) as capture, \
-             patch('camera_worker.time.sleep',side_effect=[None,StopRetry]), \
-             patch('camera_worker.emit') as emit:
+        with patch('vision.camera_worker.cv2.VideoCapture',side_effect=[first,second]) as capture, \
+             patch('vision.camera_worker.time.sleep',side_effect=[None,StopRetry]), \
+             patch('vision.camera_worker.emit') as emit:
             with self.assertRaises(StopRetry):
                 run_camera_worker(config)
 
